@@ -3,68 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Página inicial do site Explorando o Sistema Solar: introdução, curiosidades e links para as demais páginas.">
-  <title>Início - Explorando o Sistema Solar</title>
+  <meta name="description" content="Conheça os oito planetas do Sistema Solar e descubra quanto você pesaria em cada um deles.">
+  <title>Viagem pelo Sistema Solar</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Explorando o Sistema Solar</h1>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="planetas.html">Planetas</a></li>
-        <li><a href="observacao.html">Observação</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
-    </nav>
+
+  <header class="cabecalho">
+    <div class="container barra">
+      <a class="marca" href="#inicio">Sistema Solar</a>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#planetas">Planetas</a></li>
+          <li><a href="#balanca">Balança espacial</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2>Bem-vindo</h2>
-      <p>Este site apresenta uma visão geral do <strong>Sistema Solar</strong>, formado pelo Sol e por todos os corpos que giram ao seu redor. Aqui você encontra dados sobre os planetas, dicas de observação do céu e um formulário de contato.</p>
-      <p>O Sol concentra cerca de <em>99,8%</em> de toda a massa do sistema. A <abbr title="National Aeronautics and Space Administration">NASA</abbr> e outras agências espaciais estudam esses astros com sondas e telescópios.</p>
-
-      <figure>
-        <img src="sistema-solar.svg" alt="Ilustração esquemática do Sol ao centro e oito planetas em órbitas circulares ao seu redor" width="400" height="400">
-        <figcaption>Figura 1: Ilustração esquemática do Sistema Solar (sem escala).</figcaption>
-      </figure>
+    <section id="inicio" class="hero">
+      <div class="container hero-conteudo">
+        <div class="hero-texto">
+          <h1>Uma viagem pelo Sistema Solar</h1>
+          <p>Conheça os oito planetas que giram ao redor do Sol, compare tamanhos, distâncias e descubra quanto você pesaria em cada um deles.</p>
+          <a class="botao" href="#planetas">Explorar os planetas</a>
+        </div>
+        <img src="img/hero.svg" alt="Ilustração do Sol e dos planetas em suas órbitas">
+      </div>
     </section>
 
-    <section>
-      <h2>Curiosidades</h2>
-      <article>
-        <h3>Distância entre a Terra e o Sol</h3>
-        <p>A distância média é de aproximadamente 150 milhões de quilômetros, valor chamado de <strong>unidade astronômica</strong>. A luz do Sol leva cerca de oito minutos para chegar até nós.</p>
-      </article>
-      <article>
-        <h3>Uma frase histórica</h3>
-        <blockquote cite="https://pt.wikipedia.org/wiki/Galileu_Galilei">
-          <p>E pur si muove.</p>
-        </blockquote>
-        <p>Em português: "E, no entanto, ela se move". A frase é atribuída a Galileu Galilei, defensor da ideia de que a Terra gira em torno do Sol.</p>
-      </article>
-      <article>
-        <h3>Para aprender mais</h3>
-        <p>Visite o site da <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA (abre em nova aba)</a>.</p>
-      </article>
+    <section id="sobre" class="container secao">
+      <h2>Sobre o site</h2>
+      <div class="grade-sobre">
+        <article class="bloco">
+          <h3>O que é o Sistema Solar</h3>
+          <p>É o conjunto formado pelo Sol e por tudo que gira ao redor dele: planetas, luas, asteroides e cometas. O Sol concentra quase toda a massa desse conjunto.</p>
+        </article>
+        <article class="bloco">
+          <h3>Para quem é</h3>
+          <p>Para estudantes e curiosos que querem entender de forma simples como são os planetas e como eles se diferenciam.</p>
+        </article>
+        <article class="bloco">
+          <h3>Como usar</h3>
+          <p>Filtre os planetas por tipo na seção Planetas e use a Balança espacial para calcular seu peso em cada mundo.</p>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>Ouça um som espacial</h2>
-      <p>Áudio de demonstração gerado pelo grupo (um tom simples).</p>
-      <figure>
-        <audio controls src="tom.wav">
-          Seu navegador não suporta o elemento de áudio.
-        </audio>
-        <figcaption>Áudio 1: tom de demonstração, com cerca de três segundos.</figcaption>
-      </figure>
+    <section id="planetas" class="secao secao-clara">
+      <div class="container">
+        <h2>Os planetas</h2>
+        <p>Filtre por tipo de planeta para comparar as características.</p>
+
+        <div class="filtros" role="group" aria-label="Filtrar planetas por tipo">
+          <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filtro" data-filtro="rochosos" aria-pressed="false">Rochosos</button>
+          <button type="button" class="filtro" data-filtro="gasosos" aria-pressed="false">Gasosos</button>
+          <button type="button" class="filtro" data-filtro="gelados" aria-pressed="false">Gigantes gelados</button>
+        </div>
+        <p id="contagem" class="contagem" role="status">Mostrando 8 planetas.</p>
+
+        <div class="grade-cards">
+
+          <article class="card" data-categoria="rochosos" data-nome="Mercúrio" data-gravidade="3.70">
+            <span class="selo">Mais próximo</span>
+            <img src="img/mercurio.svg" alt="Ilustração de Mercúrio, um planeta cinzento cheio de crateras">
+            <div class="card-corpo">
+              <h3>Mercúrio</h3>
+              <p>O menor planeta e o mais próximo do Sol, com enormes variações de temperatura.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>4.879 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>57,9 mi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>88 dias</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="rochosos" data-nome="Vênus" data-gravidade="8.87">
+            <img src="img/venus.svg" alt="Ilustração de Vênus, planeta coberto por nuvens amareladas">
+            <div class="card-corpo">
+              <h3>Vênus</h3>
+              <p>Tem uma atmosfera densa que prende calor e é o planeta mais quente do Sistema Solar.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>12.104 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>108,2 mi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>225 dias</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="rochosos" data-nome="Terra" data-gravidade="9.81">
+            <span class="selo">Nosso lar</span>
+            <img src="img/terra.svg" alt="Ilustração da Terra, planeta azul com continentes verdes e nuvens">
+            <div class="card-corpo">
+              <h3>Terra</h3>
+              <p>O único planeta conhecido com vida, com água líquida na superfície.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>12.742 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>149,6 mi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>365 dias</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="rochosos" data-nome="Marte" data-gravidade="3.71">
+            <img src="img/marte.svg" alt="Ilustração de Marte, planeta avermelhado com calota polar branca">
+            <div class="card-corpo">
+              <h3>Marte</h3>
+              <p>O planeta vermelho, com vulcões gigantes e sinais de que já teve água líquida.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>6.779 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>227,9 mi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>687 dias</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="gasosos" data-nome="Júpiter" data-gravidade="24.79">
+            <span class="selo">Maior</span>
+            <img src="img/jupiter.svg" alt="Ilustração de Júpiter, planeta gigante com faixas marrons e alaranjadas">
+            <div class="card-corpo">
+              <h3>Júpiter</h3>
+              <p>O maior planeta do Sistema Solar, famoso pela Grande Mancha Vermelha, uma tempestade enorme.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>139.820 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>778,5 mi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>11,9 anos</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="gasosos" data-nome="Saturno" data-gravidade="10.44">
+            <span class="selo">Anéis</span>
+            <img src="img/saturno.svg" alt="Ilustração de Saturno, planeta amarelado cercado por anéis">
+            <div class="card-corpo">
+              <h3>Saturno</h3>
+              <p>Conhecido pelos anéis de gelo e rocha, é tão leve que sua densidade é menor que a da água.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>116.460 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>1,43 bi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>29,4 anos</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="gelados" data-nome="Urano" data-gravidade="8.69">
+            <img src="img/urano.svg" alt="Ilustração de Urano, planeta de cor azul-esverdeada clara">
+            <div class="card-corpo">
+              <h3>Urano</h3>
+              <p>Gira praticamente deitado de lado, e sua cor vem do metano na atmosfera.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>50.724 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>2,87 bi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>84 anos</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card" data-categoria="gelados" data-nome="Netuno" data-gravidade="11.15">
+            <span class="selo">Mais distante</span>
+            <img src="img/netuno.svg" alt="Ilustração de Netuno, planeta de azul intenso">
+            <div class="card-corpo">
+              <h3>Netuno</h3>
+              <p>O planeta mais distante do Sol, com ventos que estão entre os mais rápidos já medidos.</p>
+              <dl class="dados">
+                <div><dt>Diâmetro</dt><dd>49.244 km</dd></div>
+                <div><dt>Distância do Sol</dt><dd>4,50 bi km</dd></div>
+                <div><dt>Duração do ano</dt><dd>165 anos</dd></div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="balanca" class="container secao">
+      <h2>Balança espacial</h2>
+      <p>Informe o seu peso na Terra e veja quanto você pesaria em cada planeta, por causa da diferença de gravidade.</p>
+
+      <div class="painel-calc">
+        <form id="form-peso" class="bloco" novalidate>
+          <label for="peso">Seu peso na Terra (kg)</label>
+          <input type="text" id="peso" name="peso" inputmode="decimal" placeholder="Ex.: 70" autocomplete="off">
+          <div class="acoes">
+            <button type="submit" class="botao">Calcular</button>
+            <button type="button" id="limpar" class="botao botao-secundario">Limpar</button>
+          </div>
+          <p id="msg-peso" class="mensagem" role="status"></p>
+        </form>
+
+        <div class="bloco">
+          <h3>Resultado</h3>
+          <p id="resumo-peso" class="aviso">Preencha o peso e clique em Calcular para ver o resultado.</p>
+          <ul id="resultados" class="resultados"></ul>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Trabalho da Avaliação 01 - Introdução ao Desenvolvimento Web. Atualizado em <time datetime="2026-10-13">13 de outubro de 2026</time>.</p>
-    <p>Integrante do grupo: João Gabriel B. Boiko</p>
+  <footer id="contato" class="rodape">
+    <div class="container grade-rodape">
+      <div>
+        <h2>Contato</h2>
+        <p>Dúvidas ou sugestões: <a href="mailto:contato@sistemasolar.example">contato@sistemasolar.example</a></p>
+        <p>Site fictício criado para fins acadêmicos.</p>
+      </div>
+      <div>
+        <h2>Créditos</h2>
+        <p>Projeto avaliativo de Introdução ao Desenvolvimento Web, UNEMAT, 2026.2.</p>
+        <p>Integrante: João Gabriel Boscari Boiko</p>
+        <p>Ilustrações em SVG criadas para este projeto.</p>
+      </div>
+    </div>
+    <p class="direitos">Viagem pelo Sistema Solar &copy; 2026</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

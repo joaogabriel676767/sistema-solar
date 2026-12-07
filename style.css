@@ -1,0 +1,576 @@
+/* ==========================================================
+   Viagem pelo Sistema Solar - folha de estilos
+   Sumário: 1. Variáveis e base | 2. Cabeçalho | 3. Hero
+   4. Seções e blocos | 5. Cards | 6. Calculadora | 7. Rodapé
+   8. Estados | 9. Responsividade | 10. Impressão
+   ========================================================== */
+
+/* 1. Variáveis e base ------------------------------------ */
+:root {
+  --fundo: #0b1026;
+  --fundo-claro: #121a3a;
+  --card: #161f45;
+  --borda: #2b376b;
+  --texto: #e8ecff;
+  --suave: #b7c0e6;
+  --acento: #ffb347;
+  --erro: #ff9e9e;
+  --ok: #9ef0b4;
+  --raio: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--acento);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* 2. Cabeçalho ------------------------------------------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 16, 38, 0.96);
+  border-bottom: 1px solid var(--borda);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.marca::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--acento);
+  box-shadow: 0 0 10px var(--acento);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav ul li > a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+/* 3. Hero ------------------------------------------------ */
+.hero {
+  padding: 2.5rem 0;
+  background: linear-gradient(180deg, var(--fundo-claro), var(--fundo));
+}
+
+.hero-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-texto {
+  flex: 1;
+}
+
+.hero img {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+}
+
+.hero h1 {
+  font-size: 2rem;
+}
+
+/* 4. Seções e blocos ------------------------------------- */
+.secao {
+  padding: 2.5rem 1rem;
+  scroll-margin-top: 4rem;
+}
+
+.secao-clara {
+  padding-left: 0;
+  padding-right: 0;
+  background: var(--fundo-claro);
+}
+
+.secao h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: var(--acento);
+}
+
+.grade-sobre {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.bloco {
+  padding: 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--card);
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--acento);
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--fundo);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--acento);
+}
+
+/* 5. Cards ----------------------------------------------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.filtro {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filtro[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--fundo);
+  font-weight: 700;
+}
+
+.contagem {
+  color: var(--suave);
+}
+
+.grade-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--card);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.card-corpo {
+  padding: 1rem;
+}
+
+.selo {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--fundo);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.dados {
+  margin: 0;
+}
+
+.dados div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--borda);
+  font-size: 0.9rem;
+}
+
+.dados dt {
+  color: var(--suave);
+}
+
+.dados dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* 6. Calculadora ----------------------------------------- */
+.painel-calc {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.mensagem {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
+.mensagem.erro {
+  color: var(--erro);
+}
+
+.mensagem.ok {
+  color: var(--ok);
+}
+
+.aviso {
+  color: var(--suave);
+}
+
+.resultados {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultados li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo);
+}
+
+.resultados li strong {
+  color: var(--acento);
+}
+
+/* 7. Rodapé ---------------------------------------------- */
+.rodape {
+  margin-top: 2rem;
+  padding: 2rem 0 1rem;
+  border-top: 1px solid var(--borda);
+  background: var(--fundo-claro);
+}
+
+.grade-rodape {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.rodape h2 {
+  font-size: 1.25rem;
+}
+
+.direitos {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+a[target="_blank"]::after {
+  content: " \2197";
+}
+
+/* 8. Estados: hover e focus ------------------------------ */
+nav ul li > a:hover,
+nav ul li > a:focus {
+  background: var(--acento);
+  color: var(--fundo);
+  outline: none;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+  background: #ffc978;
+  color: var(--fundo);
+}
+
+.botao-secundario:hover {
+  background: var(--acento);
+}
+
+.filtro:hover {
+  border-color: var(--acento);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--acento);
+}
+
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+input[type="text"]:focus {
+  border-color: var(--acento);
+}
+
+/* 9. Responsividade -------------------------------------- */
+/* Celular pequeno (a partir de 360px) */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .barra {
+    justify-content: center;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+
+  .botao {
+    width: 100%;
+    text-align: center;
+  }
+
+  .acoes .botao {
+    flex: 1 1 100%;
+  }
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .grade-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-sobre {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .resultados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-rodape {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Computador */
+@media (min-width: 900px) {
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .hero-conteudo {
+    flex-direction: row;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .grade-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .painel-calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+
+/* Telas grandes (1280px ou mais) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* 10. Impressão ------------------------------------------ */
+@media print {
+  body,
+  .secao-clara,
+  .rodape,
+  .bloco,
+  .card,
+  .resultados li {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  dt,
+  dd,
+  li,
+  strong {
+    color: #000000 !important;
+  }
+
+  /* oculta navegação e controles interativos */
+  .cabecalho,
+  nav,
+  .filtros,
+  .contagem,
+  .hero .botao,
+  form {
+    display: none !important;
+  }
+
+  .hero {
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .hero img {
+    max-width: 260px;
+  }
+
+  .grade-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    border: 1px solid #666666;
+    break-inside: avoid;
+  }
+
+  .card img {
+    max-width: 140px;
+    margin: 0 auto;
+  }
+
+  .selo {
+    border: 1px solid #000000;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}
